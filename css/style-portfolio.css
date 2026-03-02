@@ -1,0 +1,168 @@
+:root {
+    --primary: #FF7A3D;
+    --light-bg: #f9f9f9;
+    --text-dark: #1c1c1c;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    color:var(--text-dark);
+    background:white;
+}
+
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+    position:sticky;
+    top:0;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-weight:800;
+    font-size:1.2rem;
+}
+
+.nav a {
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:500;
+    color:var(--text-dark);
+}
+
+.nav a:hover {
+    color:var(--primary);
+}
+
+.lang-selector button {
+    border:none;
+    background:none;
+    margin-left:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.hero {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:100px 8%;
+}
+
+.hero-left {
+    max-width:550px;
+}
+
+.hero h1 {
+    font-size:3rem;
+    color:var(--primary);
+    font-weight:800;
+}
+
+.hero h2 {
+    margin:10px 0 20px 0;
+    font-weight:600;
+}
+
+.hero-right img {
+    width:380px;
+    border-radius:20px;
+}
+
+.btn-primary {
+    background:var(--primary);
+    color:white;
+    padding:12px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    display:inline-block;
+    margin-right:15px;
+}
+
+.btn-outline {
+    border:2px solid var(--primary);
+    padding:12px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    color:var(--primary);
+}
+
+.section {
+    padding:100px 8%;
+    text-align:center;
+}
+
+.bg-light {
+    background:var(--light-bg);
+}
+
+.cards {
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:50px;
+}
+
+.card {
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    width:280px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:translateY(-8px);
+}
+
+.projects-grid {
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:50px;
+}
+
+.project-card {
+    background:var(--light-bg);
+    padding:40px;
+    border-radius:15px;
+    width:280px;
+}
+
+.timeline {
+    margin-top:50px;
+}
+
+.timeline-item {
+    margin-bottom:30px;
+}
+
+.contact-form {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    max-width:400px;
+    margin:0 auto;
+}
+
+input, textarea {
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+footer {
+    padding:30px;
+    text-align:center;
+    background:#f4f4f4;
+}

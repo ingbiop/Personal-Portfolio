@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Íngrid Palomino | Digital Marketing & Front-End</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style-portfolio.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Íngrid Palomino</div>
+
+    <nav class="nav">
+        <a href="#about" data-i18n="nav_about"></a>
+        <a href="#services" data-i18n="nav_services"></a>
+        <a href="#projects" data-i18n="nav_projects"></a>
+        <a href="#timeline" data-i18n="nav_timeline"></a>
+        <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+
+    <div class="lang-selector">
+        <button onclick="changeLang('ca')">CAT</button>
+        <button onclick="changeLang('es')">ES</button>
+        <button onclick="changeLang('en')">EN</button>
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-left">
+        <h1 data-i18n="hero_title"></h1>
+        <h2 data-i18n="hero_subtitle"></h2>
+        <p data-i18n="hero_desc"></p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn-primary" data-i18n="hero_btn1"></a>
+            <a href="#contact" class="btn-outline" data-i18n="hero_btn2"></a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <img src="assets/imgs/foto-retrat.png" alt="Íngrid Palomino">
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="section">
+    <h2 data-i18n="about_title"></h2>
+    <p class="about-text" data-i18n="about_text"></p>
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services" class="section bg-light">
+    <h2 data-i18n="services_title"></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Digital Marketing</h3>
+            <p>Paid Media · KPI Optimization · Looker Studio · Strategy</p>
+        </div>
+
+        <div class="card">
+            <h3>Front-End Development</h3>
+            <p>HTML · CSS · JavaScript · Responsive Design</p>
+        </div>
+
+        <div class="card">
+            <h3>Data & Analytics</h3>
+            <p>SQL · Python · R · BI · Data Quality</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects" class="section">
+    <h2 data-i18n="projects_title"></h2>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <h3>Paid Media Campaigns</h3>
+            <p>Meta Ads & Google Ads optimization for multi-sector brands.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Interactive KPI Dashboard</h3>
+            <p>Custom dashboard in Looker Studio for strategic decisions.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Conversion Landing Page</h3>
+            <p>UX-focused responsive landing built with HTML/CSS/JS.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TIMELINE -->
+
+<section id="timeline" class="section bg-light">
+    <h2 data-i18n="timeline_title"></h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <span>2024–2025</span>
+            <p>Master in Digital Marketing – UPF BSM</p>
+        </div>
+
+        <div class="timeline-item">
+            <span>2019–2021</span>
+            <p>BI Analyst – Minsait (Financial Risk & Data Quality)</p>
+        </div>
+
+        <div class="timeline-item">
+            <span>2021–2024</span>
+            <p>English & Biology Teacher – Public Education</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="section">
+    <h2 data-i18n="contact_title"></h2>
+
+    <form class="contact-form">
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Message"></textarea>
+        <button type="submit" class="btn-primary">Send</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Íngrid Palomino</p>
+</footer>
+
+<script src="js/script-portfolio.js"></script>
+
+</body>
+</html>
