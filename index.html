@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Íngrid Palomino | Web Developer · Digital Marketing & Data</title>
+    <meta name="description" content="Íngrid Palomino, web developer in Barcelona with a background in digital marketing, paid media and BI. HTML, CSS, JavaScript and PHP.">
+    <meta property="og:title" content="Íngrid Palomino | Web Developer · Digital Marketing & Data">
+    <meta property="og:description" content="Web developer with a background in digital marketing, paid media and BI. Barcelona.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-i18n="skip">Salta al contingut</a>
+
+<header class="header">
+    <a class="logo" href="#top">Íngrid Palomino</a>
+
+    <nav class="nav" aria-label="Principal">
+        <a href="#about" data-i18n="nav_about"></a>
+        <a href="#services" data-i18n="nav_services"></a>
+        <a href="#skills" data-i18n="nav_skills"></a>
+        <a href="#projects" data-i18n="nav_projects"></a>
+        <a href="#timeline" data-i18n="nav_timeline"></a>
+        <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+
+    <div class="lang-selector" role="group" aria-label="Idioma">
+        <button type="button" data-lang="ca" aria-pressed="true">CAT</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+</header>
+
+<main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+        <div class="hero-left">
+            <p class="eyebrow" data-i18n="hero_eyebrow"></p>
+            <h1 data-i18n="hero_title"></h1>
+            <h2 data-i18n="hero_subtitle"></h2>
+            <p class="hero-desc" data-i18n="hero_desc"></p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary" data-i18n="hero_btn1"></a>
+                <a href="#contact" class="btn-outline" data-i18n="hero_btn2"></a>
+            </div>
+
+            <ul class="hero-stats">
+                <li><strong>10+</strong><span data-i18n="stat1"></span></li>
+                <li><strong>3</strong><span data-i18n="stat2"></span></li>
+            </ul>
+        </div>
+
+        <div class="hero-right">
+            <img src="assets/img/retrat.png" alt="Retrat d'Íngrid Palomino">
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <h2 data-i18n="about_title"></h2>
+        <p class="about-text" data-i18n="about_text1"></p>
+        <p class="about-text" data-i18n="about_text2"></p>
+        <p class="about-langs" data-i18n="about_langs"></p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section bg-light">
+        <h2 data-i18n="services_title"></h2>
+
+        <div class="cards">
+            <article class="card">
+                <h3 data-i18n="service1_title"></h3>
+                <p data-i18n="service1_desc"></p>
+            </article>
+
+            <article class="card">
+                <h3 data-i18n="service2_title"></h3>
+                <p data-i18n="service2_desc"></p>
+            </article>
+
+            <article class="card">
+                <h3 data-i18n="service3_title"></h3>
+                <p data-i18n="service3_desc"></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section bg-dark">
+        <h2 data-i18n="skills_title"></h2>
+
+        <div class="skills-grid">
+            <div class="skill-group">
+                <h3 data-i18n="skills_marketing"></h3>
+                <ul class="tag-list">
+                    <li class="tag">Meta Ads</li>
+                    <li class="tag">Google Ads</li>
+                    <li class="tag">YouTube Ads</li>
+                    <li class="tag">Performance Max</li>
+                    <li class="tag">Looker Studio</li>
+                    <li class="tag">Metricool</li>
+                    <li class="tag">Meta Business Suite</li>
+                    <li class="tag">YouScan</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3 data-i18n="skills_web"></h3>
+                <ul class="tag-list">
+                    <li class="tag">HTML5</li>
+                    <li class="tag">CSS3</li>
+                    <li class="tag">JavaScript</li>
+                    <li class="tag">PHP</li>
+                    <li class="tag">Responsive design</li>
+                    <li class="tag">Git</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3 data-i18n="skills_data"></h3>
+                <ul class="tag-list">
+                    <li class="tag">SQL</li>
+                    <li class="tag">Python</li>
+                    <li class="tag">R</li>
+                    <li class="tag">Qlik Sense</li>
+                    <li class="tag">Informatica</li>
+                    <li class="tag">EDQ</li>
+                    <li class="tag">Agile / Scrum</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+        <h2 data-i18n="projects_title"></h2>
+
+        <div class="projects-grid">
+            <article class="project-card">
+                <p class="project-kind" data-i18n="project1_kind"></p>
+                <h3>EndinsART</h3>
+                <p data-i18n="project1_desc"></p>
+                <ul class="tag-list">
+                    <li class="tag">HTML</li>
+                    <li class="tag">CSS</li>
+                    <li class="tag">JavaScript</li>
+                    <li class="tag">PHP</li>
+                </ul>
+            </article>
+
+            <article class="project-card">
+                <p class="project-kind" data-i18n="project2_kind"></p>
+                <h3 data-i18n="project2_title"></h3>
+                <p data-i18n="project2_desc"></p>
+                <ul class="tag-list">
+                    <li class="tag">Meta Ads</li>
+                    <li class="tag">Google Ads</li>
+                    <li class="tag">KPIs</li>
+                </ul>
+            </article>
+
+            <article class="project-card">
+                <p class="project-kind" data-i18n="project3_kind"></p>
+                <h3 data-i18n="project3_title"></h3>
+                <p data-i18n="project3_desc"></p>
+                <ul class="tag-list">
+                    <li class="tag">Looker Studio</li>
+                    <li class="tag">Reporting</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- TIMELINE + EDUCATION -->
+    <section id="timeline" class="section bg-light">
+        <h2 data-i18n="timeline_title"></h2>
+
+        <ol class="timeline">
+            <li class="timeline-item">
+                <span class="timeline-date">2025</span>
+                <h3 data-i18n="exp1_role"></h3>
+                <p class="timeline-org">Nordia · Barcelona</p>
+                <p data-i18n="exp1_desc"></p>
+            </li>
+
+            <li class="timeline-item">
+                <span class="timeline-date">2021–2024</span>
+                <h3 data-i18n="exp2_role"></h3>
+                <p class="timeline-org" data-i18n="exp2_org"></p>
+                <p data-i18n="exp2_desc"></p>
+            </li>
+
+            <li class="timeline-item">
+                <span class="timeline-date">2019–2021</span>
+                <h3 data-i18n="exp3_role"></h3>
+                <p class="timeline-org">Minsait · Barcelona</p>
+                <p data-i18n="exp3_desc"></p>
+            </li>
+
+            <li class="timeline-item">
+                <span class="timeline-date">2017–2019</span>
+                <h3 data-i18n="exp4_role"></h3>
+                <p class="timeline-org">Techedge España · Grifols</p>
+                <p data-i18n="exp4_desc"></p>
+            </li>
+        </ol>
+
+        <h3 class="subhead" data-i18n="edu_title"></h3>
+
+        <ul class="edu-list">
+            <li><span class="timeline-date">2025–2026</span> <span data-i18n="edu0"></span></li>
+            <li><span class="timeline-date">2025–2026</span> <span data-i18n="edu1"></span></li>
+            <li><span class="timeline-date">2025</span> <span data-i18n="edu2"></span></li>
+            <li><span class="timeline-date">2024–2025</span> <span data-i18n="edu3"></span></li>
+            <li><span class="timeline-date">2020–2021</span> <span data-i18n="edu4"></span></li>
+            <li><span class="timeline-date">2016–2017</span> <span data-i18n="edu5"></span></li>
+            <li><span class="timeline-date">2011–2015</span> <span data-i18n="edu6"></span></li>
+        </ul>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section bg-dark">
+        <h2 data-i18n="testimonials_title"></h2>
+
+        <div class="quotes-grid">
+            <figure class="quote">
+                <blockquote lang="es">
+                    <p>Ha sido un placer trabajar con Íngrid. Durante su etapa en nuestra agencia demostró proactividad y compromiso. Su actitud positiva y profesional la convierte en un valioso miembro de cualquier equipo de marketing.</p>
+                </blockquote>
+                <figcaption>
+                    <strong>Miquel Sáez Sogas</strong>
+                    <span>Digital Account Director, Nordia</span>
+                    <span data-i18n="quote1_ctx"></span>
+                </figcaption>
+            </figure>
+
+            <figure class="quote">
+                <blockquote lang="es">
+                    <p>Tuve el placer de trabajar en el mismo equipo con Ingrid en nuestros primeros años como Analistas BI en Minsait (Indra) y sin duda volvería a trabajar con ella si se diera la ocasión. Es una compañera, atenta, proactiva, colaboradora y que cuida la calidad de su trabajo y las fechas de entrega. Estoy seguro de que aportará un gran valor a cualquier equipo en el que trabaje.</p>
+                </blockquote>
+                <figcaption>
+                    <strong>Víctor Pedrosa Martínez</strong>
+                    <span>Senior BI Consultant</span>
+                    <span data-i18n="quote2_ctx"></span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <p class="quotes-note" data-i18n="quotes_note"></p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <h2 data-i18n="contact_title"></h2>
+        <p class="about-text" data-i18n="contact_intro"></p>
+
+        <p class="contact-links">
+            <a class="btn-outline" href="https://www.linkedin.com/in/ingrid-palomino-perez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn-outline" href="https://github.com/ingbiop" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+
+        <form class="contact-form" novalidate>
+            <label class="sr-only" for="contact-name" data-i18n="form_name"></label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required data-i18n-placeholder="form_name">
+
+            <label class="sr-only" for="contact-email" data-i18n="form_email"></label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required data-i18n-placeholder="form_email">
+
+            <label class="sr-only" for="contact-message" data-i18n="form_message"></label>
+            <textarea id="contact-message" name="message" rows="5" required data-i18n-placeholder="form_message"></textarea>
+
+            <button type="submit" class="btn-primary" data-i18n="form_send"></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Íngrid Palomino · Barcelona</p>
+</footer>
+
+<script src="js/main.js" defer></script>
+
+</body>
+</html>

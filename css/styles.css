@@ -1,0 +1,867 @@
+/* ==========================================================
+   TOKENS
+   Fons blanc i gris blavós fred, text gairebé negre amb
+   contrast alt, un únic accent índigo.
+   ========================================================== */
+
+:root {
+    --bg: #FFFFFF;
+    --bg-soft: #F3F5FA;
+    --ink: #0B1220;             /* titulars */
+    --text: #26324A;            /* text de cos */
+    --muted: #55617A;
+    --line: #E1E6F0;
+    --accent: #3558FF;          /* contrast >4.5:1 sobre blanc */
+    --accent-soft: #E8EDFF;
+    --accent-on-dark: #9DB0FF;
+
+    --dark: #0B1220;
+    --dark-2: #131C30;
+    --on-dark: #E8ECF7;
+    --on-dark-muted: #9AA6C0;
+    --line-dark: #25304A;
+
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(11, 18, 32, 0.04), 0 8px 24px rgba(11, 18, 32, 0.06);
+    --shadow-hover: 0 2px 4px rgba(11, 18, 32, 0.05), 0 20px 44px rgba(53, 88, 255, 0.16);
+
+    /* Escala d'espaiat única */
+    --space-section: clamp(4.5rem, 10vw, 8rem);
+    --space-block: clamp(2rem, 5vw, 3.5rem);
+    --space-gap: clamp(1rem, 2.5vw, 1.5rem);
+
+    /* Marge lateral mínim de 1.25rem; contingut centrat a 1120px */
+    --gutter: max(1.25rem, calc((100% - 1120px) / 2));
+
+    --header-h: 104px;
+}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Evita que el header enganxós tapi el títol en navegar per ancora */
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    z-index: 200;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ==========================================================
+   HEADER (mòbil: logo + idioma a dalt, nav desplaçable a sota)
+   ========================================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 1rem;
+    padding: 0.4rem var(--gutter) 0;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Degradat a la dreta: avisa que la nav continua fora de pantalla */
+    padding-right: 3rem;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
+.nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav a {
+    padding: 0.7rem 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.lang-selector {
+    display: flex;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--bg-soft);
+}
+
+.lang-selector button {
+    min-height: 34px;
+    padding: 0 0.8rem;
+    border: none;
+    background: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.lang-selector button:hover {
+    color: var(--ink);
+}
+
+.lang-selector button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+}
+
+/* ==========================================================
+   HERO (mòbil: primer el text, després la foto)
+   ========================================================== */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-block);
+    padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) var(--space-section);
+    background:
+        radial-gradient(60% 50% at 90% 0%, rgba(53, 88, 255, 0.10), transparent 70%),
+        var(--bg);
+}
+
+.hero-left {
+    max-width: 680px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 1.75rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+/* El nom és el titular: gran, pesat, en dues línies */
+.hero h1 {
+    font-size: clamp(3rem, 13vw, 5.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+}
+
+/* El rol ha de pesar prou al costat del nom */
+.hero h2 {
+    margin: 1.5rem 0 1.25rem;
+    font-size: clamp(1.35rem, 4.8vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-wrap: balance;
+}
+
+.hero-desc {
+    max-width: 54ch;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: var(--text);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* Botons amb l'amplada del seu contingut; si no caben en una fila, passen a la següent */
+.hero-buttons > a {
+    flex: 0 0 auto;
+    text-align: center;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.hero-stats li {
+    display: flex;
+    flex-direction: column;
+    max-width: 10rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.hero-stats span {
+    text-wrap: balance;
+}
+
+.hero-stats strong {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+/* Panell de color. La foto és un PNG amb fons transparent: el color queda
+   només al darrere i no tenyeix la pell (amb mix-blend-mode sí ho feia). */
+.hero-right {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #DCE5FF 0%, #EEF1FB 100%);
+}
+
+.hero-right img {
+    width: 100%;
+    /* PNG 1414x2000: es mostren les files 90-1760.
+       Dalt es talla l'espai buit (el cap comença a la fila ~140);
+       a baix es talla la marca d'IA (cantonada inferior dreta).
+       90/(2000-1670) = 27% */
+    aspect-ratio: 1414 / 1670;
+    object-fit: cover;
+    object-position: center 27%;
+}
+
+/* ==========================================================
+   BOTONS
+   ========================================================== */
+
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    padding: 0.9rem 1.6rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid var(--accent);
+}
+
+.btn-outline {
+    border: 2px solid var(--line);
+    color: var(--ink);
+    background: #fff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(53, 88, 255, 0.32);
+}
+
+.btn-outline:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+   SECCIONS
+   Separació clara: alternança blanc / gris blavós / fosc i
+   un número de secció (01, 02…) generat amb comptadors CSS.
+   ========================================================== */
+
+main {
+    counter-reset: seccio;
+}
+
+.section {
+    counter-increment: seccio;
+    padding: var(--space-section) var(--gutter);
+}
+
+.bg-light {
+    background: var(--bg-soft);
+}
+
+.bg-dark {
+    background: var(--dark);
+    color: var(--on-dark);
+}
+
+.section > h2 {
+    font-size: clamp(2.2rem, 7vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+}
+
+.bg-dark > h2 {
+    color: #fff;
+}
+
+.section > h2::before {
+    content: counter(seccio, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+}
+
+.bg-dark > h2::before {
+    color: var(--accent-on-dark);
+}
+
+.about-text {
+    max-width: 62ch;
+    margin-top: 1.5rem;
+    font-size: clamp(1.02rem, 2.4vw, 1.15rem);
+}
+
+.about-text + .about-text {
+    margin-top: 1rem;
+}
+
+.about-langs {
+    max-width: 62ch;
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* Graelles: una columna al mòbil, tres a escriptori */
+.cards,
+.projects-grid,
+.skills-grid,
+.quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-gap);
+    margin-top: var(--space-block);
+}
+
+/* ==========================================================
+   TARGETES
+   ========================================================== */
+
+.card,
+.project-card {
+    padding: clamp(1.5rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover,
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Número gran decoratiu a cada servei, via comptador (sense markup extra) */
+.cards {
+    counter-reset: servei;
+}
+
+.card {
+    counter-increment: servei;
+}
+
+.card::before {
+    content: counter(servei);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1.25rem;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.card h3,
+.project-card h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card .project-kind {
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* Etiquetes sempre alineades al fons de la targeta */
+.project-card .tag-list {
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+/* ==========================================================
+   ETIQUETES I SKILLS
+   ========================================================== */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.skills-grid {
+    gap: var(--space-block);
+}
+
+.skill-group {
+    padding: clamp(1.5rem, 4vw, 2rem);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--dark-2);
+}
+
+.skill-group h3 {
+    margin-bottom: 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.bg-dark .tag {
+    background: transparent;
+    border: 1px solid #34415F;
+    color: var(--on-dark);
+}
+
+/* ==========================================================
+   TRAJECTÒRIA I FORMACIÓ (files amb data a l'esquerra)
+   ========================================================== */
+
+.timeline {
+    margin-top: var(--space-block);
+    border-bottom: 1px solid #D5DBE8;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 1.75rem 0;
+    border-top: 1px solid #D5DBE8;
+}
+
+.timeline-date {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+.timeline-item h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.timeline-org {
+    margin: 0.25rem 0 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.timeline-item p:last-child {
+    max-width: 62ch;
+}
+
+.subhead {
+    margin: var(--space-section) 0 var(--space-block);
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.edu-list {
+    border-bottom: 1px solid #D5DBE8;
+}
+
+.edu-list li {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+    border-top: 1px solid #D5DBE8;
+    color: var(--ink);
+}
+
+.edu-list .timeline-date {
+    margin-bottom: 0.15rem;
+}
+
+/* ==========================================================
+   RECOMANACIONS (secció fosca)
+   ========================================================== */
+
+.quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--dark-2);
+}
+
+.quote blockquote p {
+    font-size: clamp(1.02rem, 2.6vw, 1.15rem);
+    line-height: 1.65;
+    color: var(--on-dark);
+}
+
+/* Cometa gran decorativa sobre el text, sense afegir markup */
+.quote blockquote::before {
+    content: "\201C";
+    display: block;
+    height: 2.2rem;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent-on-dark);
+}
+
+.quote figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.88rem;
+    color: var(--on-dark-muted);
+}
+
+.quote figcaption strong {
+    font-size: 1rem;
+    color: #fff;
+}
+
+.quotes-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--on-dark-muted);
+}
+
+/* ==========================================================
+   CONTACTE
+   ========================================================== */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 520px;
+    margin-top: var(--space-block);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    font: inherit;
+    color: var(--ink);
+    border-radius: 12px;
+    border: 1.5px solid #CBD3E3;
+    background: #fff;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(53, 88, 255, 0.16);
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: #C0192C;
+}
+
+.contact-form .btn-primary {
+    align-self: flex-start;
+}
+
+.form-status {
+    min-height: 1.5em;
+    font-weight: 600;
+}
+
+.form-status.is-error {
+    color: #C0192C;
+}
+
+.form-status.is-ok {
+    color: #1E7A3C;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer {
+    padding: 2rem var(--gutter);
+    font-size: 0.85rem;
+    background: var(--dark);
+    color: var(--on-dark-muted);
+    border-top: 1px solid var(--line-dark);
+}
+
+/* ==========================================================
+   RESPONSIVE (mobile-first: només s'amplia)
+   ========================================================== */
+
+@media (min-width: 725px) {
+    .timeline-item {
+        grid-template-columns: 11rem 1fr;
+        column-gap: 2rem;
+    }
+
+    /* La data ocupa la primera columna, la resta de contingut la segona */
+    .timeline-item > :not(.timeline-date) {
+        grid-column: 2;
+    }
+
+    .timeline-date {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        margin-bottom: 0;
+        padding-top: 0.35rem;
+    }
+
+    .edu-list li {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .edu-list .timeline-date {
+        flex: 0 0 11rem;
+        padding-top: 0;
+    }
+
+    .quotes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --header-h: 72px;
+    }
+
+    /* La nav té 6 enllaços: només cap en una sola fila amb header d'escriptori */
+    .header {
+        flex-wrap: nowrap;
+        padding-block: 0.75rem;
+    }
+
+    .nav {
+        order: 0;
+        width: auto;
+        overflow: visible;
+        padding-right: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .nav a {
+        padding: 0.5rem 0;
+    }
+
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4rem;
+    }
+
+    .hero-right {
+        flex: 0 0 400px;
+    }
+
+    .cards,
+    .projects-grid,
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* "Sobre mi" en format editorial: títol a l'esquerra, text a la dreta */
+    #about {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        column-gap: 4rem;
+        align-items: start;
+    }
+
+    #about > h2 {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+    }
+
+    #about > :not(h2) {
+        grid-column: 2;
+    }
+
+    #about > .about-text:first-of-type {
+        margin-top: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
