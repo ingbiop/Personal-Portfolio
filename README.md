@@ -73,9 +73,16 @@ Until it is set, the form validates the fields and shows a notice instead of sen
 
 Wireframes of the final design, showing layout and section order at each breakpoint.
 
-| Desktop / tablet | Mobile |
-|:---:|:---:|
-| <img src="docs/wireframes/wireframe-desktop.png" alt="Desktop and tablet wireframe" width="420"> | <img src="docs/wireframes/wireframe-mobile.png" alt="Mobile wireframe" width="180"> |
+<table>
+  <tr>
+    <th align="center">Desktop / tablet</th>
+    <th align="center">Mobile</th>
+  </tr>
+  <tr>
+    <td valign="top" align="center"><img src="docs/wireframes/wireframe-desktop.png" alt="Desktop and tablet wireframe" width="420"></td>
+    <td valign="top" align="center"><img src="docs/wireframes/wireframe-mobile.png" alt="Mobile wireframe" width="180"></td>
+  </tr>
+</table>
 
 ## Author
 
